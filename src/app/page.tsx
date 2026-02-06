@@ -1,9 +1,10 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
 import { FiMoon, FiSun } from 'react-icons/fi'
 import { BlinkBlur } from 'react-loading-indicators'
-import './App.css'
 
-function App() {
+export default function HomePage() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window === 'undefined') return 'light'
     const stored = localStorage.getItem('theme')
@@ -63,10 +64,7 @@ function App() {
 
   return (
     <main className="page">
-      <div
-        className={`page-loading ${isLoading ? 'active' : ''}`}
-        aria-hidden={!isLoading}
-      >
+      <div className={`page-loading ${isLoading ? 'active' : ''}`} aria-hidden={!isLoading}>
         <BlinkBlur color="var(--primary)" size="small" aria-label="Carregando" />
       </div>
       <button
@@ -85,10 +83,7 @@ function App() {
       </button>
       <section className="login-card" aria-label="Painel de login">
         <div className="logo-wrap">
-          <img
-            src={theme === 'dark' ? '/logo_dark.png' : '/logo_day.png'}
-            alt="HD OSS Panel"
-          />
+          <img src={theme === 'dark' ? '/logo_dark.png' : '/logo_day.png'} alt="HD OSS Panel" />
         </div>
         <div className={`card-body ${isFading ? 'fade' : ''}`}>
           {view === 'login' ? (
@@ -179,5 +174,3 @@ function App() {
     </main>
   )
 }
-
-export default App
